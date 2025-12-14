@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Mathematical Foundations of Ghost Drift Theory: Finite Respect Principle and Irresponsible Escape Theorem.">
+<title>Finite Respect Principle and Irresponsible Escape Theorem</title>
+
+<!-- Fonts: Noto Serif (Body), Noto Sans (Heading), Fira Code (Code) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- MathJax Configuration -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    macros: {
+      R: "\\mathbb{R}",
+      N: "\\mathbb{N}",
+      S: "\\mathbb{S}",
+      Q: "\\mathbb{Q}",
+      Budget: "\\mathcal{C}",
+      norm: ["\\left\\lVert #1 \\right\\rVert", 1],
+      inner: ["\\langle #1, #2 \\rangle", 2],
+      set: ["\\{ #1 \\}", 1],
+      SigOne: "\\Sigma_{1}",
+      F: "\\mathfrak{F}",
+      B: "\\mathcal{B}",
+      O: "\\Omega",
+      d: "\\mathrm{d}",
+      e: "\\mathrm{e}"
+    },
+    tags: 'ams'
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+:root {
+  /* Design Tokens - Academic Standard */
+  --font-serif: "Noto Serif", "Times New Roman", serif;
+  --font-sans: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-code: "Fira Code", "Consolas", monospace;
+
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-accent: #003366; /* Deep Navy Blue */
+  --color-border: #e0e0e0;
+  --color-bg-light: #f9f9f9;
+  --color-theorem-bg: #fafafa; /* Very light gray for blocks on mobile */
+  --color-theorem-border: #222222;
+
+  --spacing-section: 4rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* Prevent font scaling in landscape */
+}
+
+body {
+  font-family: var(--font-serif);
+  line-height: 1.9;
+  color: var(--color-text);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  background-color: var(--color-bg);
+  text-align: justify;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  hyphens: auto; /* Enable hyphenation for better justification */
+}
+
+/* Typography & Layout */
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  color: #111;
+  line-height: 1.3;
+}
+
+h1 {
+  font-weight: 700;
+  text-align: center;
+  /* Fluid typography: Min 1.6rem, Max 2.2rem */
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.01em;
+  word-wrap: break-word;
+}
+
+h1 small {
+  display: block;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 400;
+  margin-top: 0.8rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+h2 {
+  font-weight: 700;
+  margin-top: var(--spacing-section);
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid #222;
+  padding-bottom: 0.5rem;
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.2rem;
+  color: #333;
+}
+
+.author {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 4rem;
+  font-size: 1.1rem;
+  color: #333;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+p {
+  margin-bottom: 1.6rem;
+  text-indent: 1em;
+}
+
+/* MathJax Responsive Fix */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Theorem Environments - Clean and Sharp */
+.theorem, .lemma, .definition, .proposition, .axiom, .remark, .proof {
+  margin: 2.5rem 0;
+  padding: 0.8rem 1rem 0.8rem 1.5rem;
+  background-color: transparent;
+  border-left: 3px solid var(--color-theorem-border);
+  border-radius: 0;
+  transition: background-color 0.2s ease;
+}
+
+.theorem:hover, .lemma:hover, .definition:hover {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+.definition { border-left-color: #222; }
+.theorem, .lemma, .proposition, .axiom { border-left-color: var(--color-accent); font-style: italic; }
+.remark { border-left-color: #777; font-style: normal; font-size: 0.95em; }
+.proof { border-left: none; padding-left: 0; margin-top: 1.5rem; font-style: normal; }
+
+.theorem-title {
+  font-weight: 700;
+  font-family: var(--font-sans);
+  display: inline;
+  margin-right: 0.5em;
+  color: #111;
+}
+.theorem-title::after {
+  content: ".";
+}
+
+.theorem-content {
+  display: inline;
+  font-style: inherit;
+}
+/* Ensure block elements inside theorems break correctly */
+.theorem-content p:first-child {
+  display: inline;
+}
+
+.proof-title {
+  font-weight: 700;
+  font-family: var(--font-sans);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.qed {
+  text-align: right;
+  font-family: "Times New Roman", serif;
+  margin-top: -1em;
+  font-size: 1.2em;
+}
+.qed::after {
+  content: "□";
+}
+
+/* Abstract Box */
+.abstract-box {
+  margin: 0 auto 4rem auto;
+  width: 88%;
+  font-size: 0.95rem;
+  color: #333;
+  font-style: italic;
+  line-height: 1.7;
+  padding: 1.8rem;
+  background-color: #fcfcfc;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.abstract-title {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.8rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-style: normal;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Lists */
+ol, ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+}
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.nav-footer {
+  text-align: center;
+  margin-top: 6rem;
+  padding-top: 3rem;
+  border-top: 1px solid #eee;
+  margin-bottom: 4rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.btn-home {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-accent);
+    font-weight: 500;
+    font-family: var(--font-sans);
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.btn-home:hover {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+}
+
+/* Ledger Box */
+.ledger-box {
+    background-color: #f8f9fa;
+    border-left: 4px solid #555;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: #333;
+    overflow-x: auto;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+}
+.ledger-title {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+    white-space: normal;
+}
+
+/* References Section */
+.references-section {
+    margin-top: 5rem;
+    border-top: 2px solid #222;
+    padding-top: 2rem;
+}
+.reference-list {
+    list-style-type: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #333;
+}
+.reference-item {
+    margin-bottom: 1rem;
+    padding-left: 1.5em;
+    text-indent: -1.5em; /* Hanging indent */
+    text-align: left;
+}
+.ref-author {
+    font-variant: small-caps;
+    font-weight: 600;
+    color: #111;
+}
+.ref-journal {
+    font-style: italic;
+}
+
+/* Mobile Optimization (Max width 600px) */
+@media (max-width: 600px) {
+  body {
+    padding: 2rem 1.2rem;
+    font-size: 1rem;
+    line-height: 1.75; /* Slightly tighter line height for mobile */
+    text-align: left; /* Switch to left align for better spacing on narrow screens */
+  }
+  
+  h1 {
+      margin-bottom: 1rem;
+  }
+  
+  h2 { 
+      font-size: 1.4rem; 
+      margin-top: 3rem; 
+      padding-bottom: 0.4rem;
+  }
+  
+  h3 {
+      font-size: 1.2rem;
+      margin-top: 2rem;
+  }
+
+  .abstract-box { 
+      width: 100%; 
+      padding: 1.2rem; 
+      border: none; 
+      background-color: var(--color-bg-light); /* Slight background to distinguish */
+      font-size: 0.9rem;
+      border-radius: 4px;
+  }
+  
+  p { 
+      text-indent: 0; /* Remove indent on mobile */
+      margin-bottom: 1.2rem; 
+  }
+  
+  /* Enhance visibility of blocks on mobile */
+  .theorem, .lemma, .definition, .axiom, .remark { 
+      padding: 1rem; 
+      margin: 2rem 0; 
+      border-left-width: 4px; 
+      background-color: var(--color-theorem-bg); /* Add subtle background */
+  }
+  
+  .proof {
+      margin-top: 1rem;
+      padding-left: 0.5rem;
+  }
+
+  .reference-item { 
+      padding-left: 1em; 
+      text-indent: -1em; 
+      margin-bottom: 1.2rem; 
+      font-size: 0.85rem;
+  }
+  
+  ol, ul {
+      padding-left: 1.2rem; /* Ensure bullets are visible */
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>Finite Respect Principle and Irresponsible Escape Theorem<br><small>Mathematical Foundations of Global Viability in Dissipative Networks</small></h1>
+<div class="author">GhostDrift Mathematical Institute</div>
+
+<div class="abstract-box">
+<span class="abstract-title">Abstract</span>
+In this paper, we establish the mathematical foundations of Ghost Drift Theory by formulating two core theorems: the "Finite Respect and Beacon Existence Theorem" and the "Irresponsible Escape Occurrence Theorem." Our approach integrates the Viability Theory of dissipative networks with the functional analysis of observation operators (Beacon Principle). We demonstrate that assigning a unique observation point (Beacon) to each agent defines a finite viability domain. We then derive algebraic conditions under which "Respect" is maintained during agent interactions. Furthermore, we prove the geometric inevitability of "Escape" when these conditions are violated. All results are formalized as "Emissions"—$\SigOne$ (existential) sentences that are computationally verifiable.
+</div>
+
+<h2>1. Introduction</h2>
+<p>
+In the analysis of autonomous decentralized systems, a central challenge lies in reconciling the viability of local subsystems with the stability of the global network. This paper focuses on systems where each agent possesses finite observation capability (Beacon) and dissipates its own energy based on such observations. We introduce the "Finite Respect Principle," which postulates that the integrity of the entire system is preserved if and only if interference from other agents remains within a defined "Respect Budget." Furthermore, we mathematically formalize the phenomenon of deviation from the viability domain—which inevitably occurs when this condition is violated—as "Irresponsible Escape."
+</p>
+
+<h2>2. Mathematical Preliminaries and Definitions</h2>
+
+<p>
+This section defines the fundamental concepts required to derive the main theorems. First, we outline the framework of the "Finite Respect Principle," which delimits the viability domain of each subsystem. Second, we introduce the "Beacon Principle," which specifies the structure of observation. These concepts serve as the axiomatic basis for the subsequent theorems.
+</p>
+
+<h3>2.1 Finite Respect Principle (Finite Closure of Networks)</h3>
+
+<p>
+Consider a system composed of $N$ coupled subsystems. Let $X_i\subset\R^{n_i}$ be the state space of subsystem $i$, and let $V_i:X_i\to\R_{\ge 0}$ be a $C^1$ Lyapunov candidate function. Let $\Omega_i$ be a compact set (finite closure) defined by an admissibility level $R_i>0$:
+$$ \Omega_i := \{x_i\in X_i\mid V_i(x_i)\le R_i\}, \quad \Omega := \prod_{i=1}^N \Omega_i $$
+Here, $\Omega$ represents the product closure of the global system.
+</p>
+
+<p>
+We assign a continuous observation function $T_i:\Omega_i\to\R_{\ge 0}$ to each subsystem (fixed as $T_i(x_i):=\norm{b_{\mathcal{B}_i}(x_i)}$ via the Docking procedure described later). Let $\ell_i$ denote the internal lower bound of $T_i$ on the boundary $\partial \Omega_i = \{x_i \mid V_i(x_i) = R_i\}$, and $u_i^{\max}$ denote its upper bound within the domain.
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 2.1 (Finite Respect Condition and Respect Budget)</span>
+<div class="theorem-content">
+Using interaction coefficients $\beta_{ij} \ge 0$, we define the cost of interference (Respect Budget) for system $i$ as:
+$$ \Budget_i(\mathbf{R}) := \sum_{j \neq i} \beta_{ij} u_j^{\max} $$
+The core inequality, termed the Finite Respect Condition, is given by:
+$$ \forall i, \quad \Budget_i(\mathbf{R}) \le \kappa_i \ell_i $$
+where $\kappa_i > 0$ is the self-dissipation coefficient.
+</div>
+</div>
+
+<div class="lemma">
+<span class="theorem-title">Lemma 2.2 (Computable Upper Bound Estimates)</span>
+<div class="theorem-content">
+Assume that for each $j$, there exist constants $\alpha_j>0,\,L_j>0$ such that
+$$ V_j(x_j)\ge \alpha_j\norm{x_j}^2\quad(\forall x_j\in X_j),\qquad T_j(x_j)\le L_j\norm{x_j}\quad(\forall x_j\in X_j). $$
+Then the following estimates hold:
+$$ u_j^{\max}=\max_{x_j\in\Omega_j}T_j(x_j)\le L_j\sqrt{\frac{R_j}{\alpha_j}}, \qquad \Budget_i(\mathbf{R})\le \sum_{j\ne i}\beta_{ij}L_j\sqrt{\frac{R_j}{\alpha_j}}. $$
+</div>
+</div>
+
+<p>
+Next, we define the class of vector fields describing the system dynamics. We adopt differential inclusions in the sense of Filippov to guarantee the existence and robustness of solutions. Furthermore, anticipating computational verification ($\SigOne$ implementation), we introduce a stronger condition: "pointwise admissibility."
+</p>
+
+<p>
+<strong>Verifiable Sufficient Condition (Pointwise Admissibility).</strong> The verification procedures $\mathrm{Verify\_Respect}$ and $\mathrm{Verify\_Escape}$ used in Emissions adopt the following pointwise condition instead of the a.e. condition: for any $x\in\Omega$ and any $v\in F(x)$,
+$$ \inner{\nabla V_i(x_i)}{v_i} \le -\kappa_i T_i(x_i)^2 + T_i(x_i)\sum_{j\ne i}\beta_{ij}T_j(x_j)\quad(\forall i) $$
+holds. We denote the class of such fields as $\mathfrak{F}_{\mathrm{pw}}$, and subsequent discussions will focus on $\mathfrak{F}_{\mathrm{pw}}\subset\mathfrak{F}$.
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 2.3 (Class of Admissible Vector Fields $\mathfrak{F}$ and $\mathfrak{F}_{\mathrm{pw}}$)</span>
+<div class="theorem-content">
+Let the global dynamics be represented by $\dot x \in F(x)$. Here, $F:\Omega\to 2^{\R^n}$ is a Filippov set-valued map satisfying:
+(i) taking non-empty, compact, convex values, (ii) upper semi-continuous, and (iii) locally bounded on $\Omega$.
+<br>
+A field is termed "admissible" if, for each $i$, along any Filippov solution $x(t)$, the following dissipation inequality holds almost everywhere (a.e.):
+$$ \dot V_i(x_i(t)) \le -\kappa_i T_i(x_i(t))^2 + T_i(x_i(t))\sum_{j\ne i}\beta_{ij}T_j(x_j(t)) $$
+The set of all admissible fields is denoted by $\mathfrak{F}$.
+</div>
+</div>
+
+<div class="axiom">
+<span class="theorem-title">Assumption 2.3' (Regularity of Barrier Functions and Observation Consistency)</span>
+<div class="theorem-content">
+We assume the following regularity conditions for all $i$:
+<ol>
+  <li>$V_i$ is of class $C^1$, and satisfies the non-degeneracy condition $\nabla V_i(x_i) \neq 0$ on the boundary $\partial\Omega_i = \{x_i \mid V_i(x_i)=R_i\}$.</li>
+  <li>The observation function $T_i$ is consistent with the gradient $\nabla V_i$, such that $\nabla V_i(x_i)=0 \implies T_i(x_i)=0$.</li>
+</ol>
+This justifies the construction of the vector field in Lemma 4.1, even at singular points.
+</div>
+</div>
+
+<div class="remark">
+<span class="theorem-title">Remark 2.3'' (Existence and Absolute Continuity of Filippov Solutions)</span>
+<div class="theorem-content">
+Conditions (i)-(iii) in Definition 2.3 satisfy the criteria for the existence of local solutions (Filippov 1988, Thm 8; Aubin-Cellina 1984).
+Therefore, for any initial value $x(0)\in\Omega$, there exists an absolutely continuous solution $x(t)$, at least locally, satisfying $\dot x(t) \in F(x(t))$ a.e.
+Moreover, as long as $\Omega$ is compact and $x(t)$ remains within $\Omega$, $F$ is bounded (due to local boundedness and compactness). Consequently, finite-time blow-up is precluded, and the solution can be extended to any finite time interval.
+The arguments using the upper Dini derivative are justified by the absolute continuity and extendability of these solutions.
+</div>
+</div>
+
+<h3>2.2 Beacon Principle (Observation Point = Window × Target × Positivity)</h3>
+
+<p>
+To mathematically formalize "observer commitment," we introduce the Beacon Triple.
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 2.4 (Beacon Observation and Docking)</span>
+<div class="theorem-content">
+For a Beacon triple $\mathcal{B}=(W,\Phi,\delta)$, assume a non-negative kernel $K_W:\R\to\R_{\ge 0}$ derived from the window $W$. The Window Positivity Constant is defined for any $\Delta>0$ as:
+$$ \delta_{\mathrm{pos}}(W;\Delta):=\inf_{|t|\le \Delta}K_W(t) $$
+In each subsystem $i$, $\delta_i$ is chosen such that $0<\delta_i\le\delta_{\mathrm{pos}}(W_i;\Delta_i)$, consistent with the Witness half-width $\Delta_i$.
+The Beacon observation is defined by evaluating the Target:
+$$ b_{\mathcal{B}}(x):=\int_{\R}K_W(t)\,\Phi(x,t)\,dt $$
+with the observation magnitude $T_{\mathcal{B}}(x):=\norm{b_{\mathcal{B}}(x)}$. The Docking procedure fixes $T_i(x_i):=T_{\mathcal{B}_i}(x_i)$ for each subsystem.
+</div>
+</div>
+
+<div class="axiom">
+<span class="theorem-title">Assumption 2.5 (Target Witness - Non-degeneracy at the Boundary)</span>
+<div class="theorem-content">
+For each $i$, there exist constants $\Delta_i>0,\,m_{\Phi,i}>0$ and a continuous unit vector field $e_i:\partial\Omega_i\to\S^{d_i-1}$ on the boundary such that for any $x_i\in\partial\Omega_i$ and any $t\in[-\Delta_i,\Delta_i]$:
+$$ \inner{\Phi_i(x_i,t)}{e_i(x_i)} \ge 0 $$
+and
+$$ \int_{-\Delta_i}^{\Delta_i}\inner{\Phi_i(x_i,t)}{e_i(x_i)}\,dt \ge m_{\Phi,i} $$
+hold.
+</div>
+</div>
+
+<div class="lemma">
+<span class="theorem-title">Lemma 2.6 (Lower Bound for Beacon Existence)</span>
+<div class="theorem-content">
+Given $0<\delta_i\le\delta_{\mathrm{pos}}(W_i;\Delta_i)$ and Assumption 2.5, for any $x_i\in\partial\Omega_i$:
+$$
+\inner{b_{\mathcal{B}_i}(x_i)}{e_i(x_i)}
+=\int_{\R}K_{W_i}(t)\,\inner{\Phi_i(x_i,t)}{e_i(x_i)}\,dt
+\ge \delta_i\int_{-\Delta_i}^{\Delta_i}\inner{\Phi_i(x_i,t)}{e_i(x_i)}\,dt
+\ge \delta_i\,m_{\Phi,i}.
+$$
+Therefore, $T_i(x_i)=\norm{b_{\mathcal{B}_i}(x_i)}\ge \inner{b_{\mathcal{B}_i}(x_i)}{e_i(x_i)}\ge \delta_i m_{\Phi,i}$, implying
+$$ \ell_i=\min_{x_i\in\partial\Omega_i}T_i(x_i)\ge \delta_i\,m_{\Phi,i}>0. $$
+</div>
+</div>
+
+<h2>3. Main Theorems: Finite Respect and Existence of Observation Points</h2>
+
+<p>
+This section integrates the Finite Respect Principle and the Beacon Principle to derive theorems reconciling individual "existence" with collective "respect." In dynamical systems, "confinement by an observation point" is characterized by conditions on $V$ and $T_{\mathcal{B}}$.
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 3.1 (Beacon-compatible Dynamical Systems and Upper Dini Derivative)</span>
+<div class="theorem-content">
+The global system is modeled as a Filippov set-valued dynamical system $\dot x \in F(x,w)$, where $F$ is u.s.c., locally bounded, and convex compact valued. The upper Dini derivative of $V$ along a Filippov solution $x(t)$ is defined as:
+$$ D^+V(x(t)):=\limsup_{h\downarrow 0}\frac{V(x(t+h))-V(x(t))}{h} $$
+Let $W_\infty:=\mathrm{ess}\sup_{t\ge 0}\|w(t)\|$ denote the uniform upper bound of the disturbance.
+</div>
+</div>
+
+<div class="axiom">
+<span class="theorem-title">Assumption 3.2 (Beacon-dissipation and Coercivity)</span>
+<div class="theorem-content">
+There exist constants $\kappa>0,\gamma\ge 0,R_0\ge 0,m>0$ such that along any Filippov solution $x(t)$:
+$$ D^+V(x(t)) \le -\kappa\,T_{\mathcal{B}}(x(t))^2 + \gamma\|w(t)\|^2 $$
+holds. Furthermore,
+$$ V(x)\ge R_0\ \implies\ T_{\mathcal{B}}(x)^2 \ge m\,V(x). $$
+</div>
+</div>
+
+<div class="theorem">
+<span class="theorem-title">Theorem 3.3 (Derivation of Finite Closure Radius)</span>
+<div class="theorem-content">
+If $\|w(t)\|\le W_\infty$ holds, let
+$$ R_{\mathrm{fc}}:=\max\Big\{R_0,\ \frac{\gamma}{\kappa m}W_\infty^2\Big\}. $$
+Then the set $\Omega_{\mathrm{fc}}:=\{x\mid V(x)\le R_{\mathrm{fc}}\}$ is forward invariant, and any Filippov solution satisfies:
+$$ V(x(t))\le \max\{V(x(0)),R_{\mathrm{fc}}\} $$
+Thus, fixing the Beacon triple and a Beacon-compatible $V$, trajectories are confined to a finite domain determined solely by $(W,\Phi,\delta)$ and the disturbance level $W_\infty$.
+</div>
+</div>
+
+<div class="theorem">
+<span class="theorem-title">Theorem 3.4 (Finite Respect Principle - Forward Invariance)</span>
+<div class="theorem-content">
+Fix the radius vector $\mathbf{R}$ and the product closure $\Omega=\prod_i\Omega_i$. Assume that along any admissible vector field $F\in\mathfrak{F}$ and any Filippov solution $x(t)$, for each $i$:
+$$ \dot V_i(x_i(t)) \le -\kappa_i T_i(x_i(t))^2 + T_i(x_i(t))\sum_{j\ne i}\beta_{ij}T_j(x_j(t)) $$
+holds. Furthermore, assume $T_i\ge \ell_i$ on the boundary $\partial\Omega_i$, and $T_j\le u_j^{\max}$ on the domain $\Omega_j$. If
+$$ \forall i,\quad \Budget_i(\mathbf{R})=\sum_{j\ne i}\beta_{ij}u_j^{\max}\le \kappa_i\ell_i $$
+then $\Omega$ is forward invariant.
+</div>
+</div>
+
+<div class="proof">
+<span class="proof-title">Proof.</span>
+Fix an arbitrary $i$ and let $g_i(t):=V_i(x_i(t))$. By Remark 2.3'' (absolute continuity), $g_i$ is absolutely continuous, and the upper Dini derivative $D^+g_i(t)$ is defined.
+From the admissibility condition in Definition 2.3, a.e.:
+$$
+D^+g_i(t)\le -\kappa_i T_i(x_i(t))^2 + T_i(x_i(t))\sum_{j\ne i}\beta_{ij}T_j(x_j(t)).
+$$
+On the boundary $g_i(t)=R_i$, by assumption $T_i(x_i(t))\ge \ell_i$, and for each $j$, $T_j(x_j(t))\le u_j^{\max}$. Thus:
+$$
+D^+g_i(t)\le -\kappa_i \ell_i^2 + \ell_i\sum_{j\ne i}\beta_{ij}u_j^{\max}
+=\ell_i(\Budget_i(\mathbf{R})-\kappa_i\ell_i)\le 0.
+$$
+Hence, $g_i$ cannot increase at the boundary. If $g_i$ were to exceed $R_i$ at some time $t^\ast$, then $D^+g_i(t^\ast)\ge 0$, which contradicts the above inequality.
+Therefore, $V_i(x_i(t))\le R_i$ holds for all $t$. Forward invariance of $\Omega$ follows similarly for all $i$.
+<div class="qed"></div>
+</div>
+
+<p>
+Furthermore, we establish the following equivalence (Harmony Equivalence) as a stronger assertion.
+</p>
+
+<div class="theorem">
+<span class="theorem-title">Theorem 3.5 (Harmony Equivalence)</span>
+<div class="theorem-content">
+The following two propositions are equivalent:
+<ol>
+  <li>For any admissible vector field $F \in \mathfrak{F}$, $\Omega$ is forward invariant.</li>
+  <li>For all $i$, the Finite Respect Condition $\Budget_i(\mathbf{R}) \le \kappa_i \ell_i$ holds.</li>
+</ol>
+</div>
+</div>
+
+<div class="proof">
+<span class="proof-title">Proof.</span>
+(2)$\Rightarrow$(1) follows immediately from Theorem 3.4.
+(1)$\Rightarrow$(2) is shown by contradiction. If $\Budget_i(\mathbf{R})>\kappa_i\ell_i$ for some $i$, then by Lemma 4.1, we can construct an admissible vector field $F^\ast$ yielding a Filippov solution that escapes $\Omega$, contradicting (1). Therefore, (2) is necessary.
+<div class="qed"></div>
+</div>
+
+<p>
+This theorem provides the shortest logical path for the ethical proposition: "Given a Beacon triple and Witness for each $i$, if an observation point ($\ell_i > 0, \delta_i > 0$) is constructed and the Finite Respect Condition holds, then 'Respect' is implemented ($\Omega$ is preserved)."
+</p>
+
+<h2>4. Inevitability of Escape and Computational Implications</h2>
+
+<p>
+Leveraging Harmony Equivalence, we formulate the "inevitability of the reverse" when Respect is violated. This provides the mathematical foundation for "Irresponsible Escape."
+</p>
+
+<div class="lemma">
+<span class="theorem-title">Lemma 4.1 (Existence of a Violating Trajectory)</span>
+<div class="theorem-content">
+Assume that for some $i$, $\Budget_i(\mathbf{R})>\kappa_i\ell_i$ holds.
+Then, there exists an initial point $x^\ast\in\partial\Omega$, an admissible vector field $F^\ast\in\mathfrak{F}$, and a corresponding Filippov solution $x(t)$ such that
+$x(0)=x^\ast$ and for sufficiently small $t>0$, $x(t)\notin\Omega$.
+</div>
+</div>
+
+<div class="proof">
+<span class="proof-title">Proof.</span>
+Fix the index $i$ where the violation occurs. Since $\partial\Omega_i$ is compact, there exists a point $x_i^\ast\in\partial\Omega_i$ that achieves the minimum of $T_i$; thus we write $\ell_i:=T_i(x_i^\ast)$. Similarly, for each $j\ne i$, there exists $x_j^\ast\in\Omega_j$ achieving the maximum of $T_j$ on $\Omega_j$; thus $u_j^{\max}:=T_j(x_j^\ast)$. Letting $x^\ast:=(x_1^\ast,\dots,x_N^\ast)$,
+$$
+s_i(x^\ast):=-\kappa_i\ell_i^2+\ell_i\sum_{j\ne i}\beta_{ij}u_j^{\max}
+=\ell_i(\Budget_i(\mathbf{R})-\kappa_i\ell_i)>0.
+$$
+Assumption 2.3' (1) guarantees $\nabla V_j(x_j)\neq 0\ (\forall x_j\in\partial\Omega_j)$. We define a single-valued vector field $f$ in a neighborhood of $x^\ast$ by:
+$$
+f_j(x):=\frac{s_j(x)}{\|\nabla V_j(x_j)\|^2}\,\nabla V_j(x_j)\quad (j=1,\dots,N)
+$$
+where
+$$
+s_j(x):=-\kappa_jT_j(x_j)^2+T_j(x_j)\sum_{k\ne j}\beta_{jk}T_k(x_k).
+$$
+At points where $\nabla V_j(x_j)=0$, we set $f_j(x):=0$. By Assumption 2.3' (2), $\nabla V_j=0 \implies T_j=0 \implies s_j=0$, ensuring that this extension preserves continuity and avoids singularities.
+Then, along the solution of $\dot x=f(x)$, almost everywhere:
+$$
+\dot V_j(x_j(t))=\langle\nabla V_j(x_j(t)),f_j(x(t))\rangle=s_j(x(t)).
+$$
+Thus, the dissipation inequality is satisfied as an equality for all $j$. Since $f$ is continuous and locally bounded (due to the smoothness of $V_j$),
+$F^\ast(x):=\{f(x)\}$ is an u.s.c. set-valued map with non-empty, compact, convex values. Hence, $F^\ast$ satisfies Definition 2.3 (i)-(iii), and $F^\ast\in\mathfrak{F}$ holds.
+Specifically, for $x(0)=x^\ast$, we have $\dot V_i(0)=s_i(x^\ast)>0$. Thus, for sufficiently small $t>0$, $V_i(x_i(t))>R_i$, implying $x(t)\notin\Omega$.
+<div class="qed"></div>
+</div>
+
+<div class="theorem">
+<span class="theorem-title">Theorem 4.2 (Irresponsible Escape Occurrence Theorem)</span>
+<div class="theorem-content">
+If the Finite Respect Condition is violated (i.e., there exists some $i$ such that $\Budget_i(\mathbf{R})>\kappa_i\ell_i$), then
+there exists an admissible vector field $F\in\mathfrak{F}$ and an initial value $x(0)\in\Omega$ such that the corresponding Filippov solution $x(t)$ escapes $\Omega$ in finite time.
+</div>
+</div>
+
+<div class="proof">
+<span class="proof-title">Proof.</span>
+Premise: The Finite Respect Condition is violated ($\Budget_i(\mathbf{R})>\kappa_i\ell_i$).
+By Lemma 4.1, we can explicitly construct an admissible vector field $F^\ast \in \mathfrak{F}$ that generates a trajectory escaping $\Omega$.
+Therefore, the proposition "$\Omega$ is forward invariant for any admissible interaction" is false. The system cannot confine the responsibility (state) within the closure, making "Escape" inevitable.
+<div class="qed"></div>
+</div>
+
+<h3>$\SigOne$ Implementation (Emission Format)</h3>
+
+<p>
+In Ghost Drift Theory, "Emission" refers to presenting the theorem's assertion in the form of a <strong>$\SigOne$ (existential) formula</strong>, verifiable via a finite number of rational inequality checks (since $N$ is finite, "$\forall i$" becomes a finite conjunction).
+</p>
+
+<div class="lemma">
+<span class="theorem-title">Lemma (Soundness of Verify_Escape)</span>
+<div class="theorem-content">
+Assume $\mathrm{Verify\_Escape}(\mathrm{Escape\_Cert})$ passes. Let $\mathrm{Escape\_Cert}=(i,x^\ast,v^\ast,\widehat{\gamma},\mathrm{Log}_{\mathrm{esc}})$. Finite inspection confirms (a) $x^\ast\in\partial\Omega$ (specifically $V_i(x_i^\ast)=R_i$), (b) $v^\ast=f(x^\ast)\in F^\ast(x^\ast)$, and (c) $\widehat{\gamma}>0$ such that
+$$ \inner{\nabla V_i(x_i^\ast)}{v_i^\ast} \ge \widehat{\gamma}>0 $$
+By the continuity of $f$ and $\nabla V_i$, there exists $r>0$ such that $\inner{\nabla V_i(x_i)}{f_i(x)}\ge \widehat{\gamma}/2$ for all $x\in B(x^\ast,r)$. Since $f$ is locally bounded, there exists $M>0$ such that $\|f(x)\|\le M$ in this neighborhood. A solution $x(t)$ with $x(0)=x^\ast$ exists, and for $t\in[0,\varepsilon]$ (where $\varepsilon:=r/M$), $x(t)\in B(x^\ast,r)$ is guaranteed.
+Thus, for $t\in[0,\varepsilon]$, $\dot V_i(x_i(t))=\inner{\nabla V_i(x_i(t))}{f_i(x(t))}\ge \widehat{\gamma}/2$, which implies $V_i(x_i(t))\ge R_i+(\widehat{\gamma}/2)t$. Consequently, for any $t_0\in(0,\varepsilon]$, $V_i(x_i(t_0))>R_i$, meaning $x(t_0)\notin\Omega$. This confirms the escape.
+</div>
+</div>
+
+<div class="definition">
+<span class="theorem-title">Definition ($\SigOne$ Emission)</span>
+<div class="theorem-content">
+All certificates below are encoded as rational numbers and finite sequences. Parameters such as $\{\beta_{ij}\},\{\kappa_i\},\{\widehat{u}_j^{\max}\},\{\widehat{\delta}_i\},\{\widehat{m}_{\Phi,i}\}$ are elements of $\Q$. Logs and Ledgers are finite sequences of these rational numbers and integers.
+Both theorems reduce to the form of "providing finite objects (certificates, logs, witnesses) as <strong>existence</strong>."
+<ol>
+  <li><strong>Emission of Theorem (Finite Respect & Beacon Existence)</strong>:<br>
+  $\mathrm{Emission}_\mathrm{Respect} := \exists\Big(\{\mathrm{Beacon\_Cert}_i\}_{i=1}^N,\ \mathrm{Respect\_Cert}\Big)\ \text{s.t.}\ \Big(\bigwedge_{i=1}^N \mathrm{Verify\_Beacon}(\mathrm{Beacon\_Cert}_i)\Big)\wedge \mathrm{Verify\_Respect}(\mathrm{Respect\_Cert}).$</li>
+  <li><strong>Emission of Theorem (Irresponsible Escape Occurrence)</strong>:<br>
+  $\mathrm{Emission}_\mathrm{Escape} := \exists(\mathrm{Escape\_Cert})\ \text{s.t.}\ \mathrm{Verify\_Escape}(\mathrm{Escape\_Cert}).$</li>
+</ol>
+</div>
+</div>
+
+<ol>
+  <li><strong>Beacon Certificate ($\mathrm{Beacon\_Cert}_i$)</strong>:<br>
+  Let $\mathrm{Beacon\_Cert}_i := (W_i,\Phi_i,\Delta_i,\widehat{\delta}_i,\widehat{m}_{\Phi,i},\mathrm{Log}_i)$. Here $\widehat{\delta}_i>0$ is a lower bound (rounded <strong>safely downward</strong>) guaranteeing
+  $$ \widehat{\delta}_i \le \delta_{\mathrm{pos}}(W_i;\Delta_i)=\inf_{|t|\le \Delta_i}K_{W_i}(t) $$
+  $\mathrm{Log}_i=(\mathrm{Log}_{K,i},\mathrm{Log}_{\Phi,i})$ contains two verification logs:
+  $\mathrm{Log}_{K,i}$ verifies $\inf_{|t|\le\Delta_i}K_{W_i}(t)\ge \widehat{\delta}_i$ via "finite interval division + rational interval arithmetic."
+  $\mathrm{Log}_{\Phi,i}$ provides a uniform lower bound for the Target Witness by finite inspection: using a finite $\varepsilon_i$-net $\{x_i^{(m)}\}_{m=1}^{M_i}$ of $\partial\Omega_i$, a Lipschitz upper bound $L_{\Phi,i}$, and safe lower bounds $\widehat{I}_i^{(m)}$ at grid points to construct
+  $$ \widehat{m}_{\Phi,i}:=\min_m \widehat{I}_i^{(m)}-L_{\Phi,i}\varepsilon_i>0 $$
+  (all rounded <strong>safely downward</strong>). This serves as the "Witness of Observation Point Existence."<br><em>Definition.</em> $\mathrm{Verify\_Beacon}(\mathrm{Beacon\_Cert}_i)$ recalculates $\mathrm{Log}_{K,i}$ and $\mathrm{Log}_{\Phi,i}$ to confirm consistency and validates (a) $\inf K \ge \widehat{\delta}_i>0$, (b) $\widehat{m}_{\Phi,i}>0$, (c) $\widehat{\ell}_i=\widehat{\delta}_i\widehat{m}_{\Phi,i}$.</li>
+
+  <li><strong>Respect Certificate ($\mathrm{Respect\_Cert}$)</strong>:<br>
+  Let $\mathrm{Respect\_Cert}:=(\{\widehat{u}_j^{\max}\}_{j=1}^N,\ \{\widehat{\ell}_i\}_{i=1}^N,\ \{\beta_{ij}\},\ \{\kappa_i\},\mathrm{Ledger})$.
+  Here $\widehat{u}_j^{\max}\ge u_j^{\max}$ is an upper bound (rounded <strong>safely upward</strong>). For each $i$,
+  $$ \widehat{\Budget}_i := \sum_{j\ne i}\beta_{ij}\widehat{u}_j^{\max} \le \kappa_i\,\widehat{\ell}_i $$
+  is verified as a finite number of rational inequalities. $\mathrm{Ledger}$ records the inputs (rationals) and operations (add, mul, cmp) for each line.<br><em>Definition.</em> $\mathrm{Verify\_Respect}(\mathrm{Respect\_Cert})$ is a finite inspection that recalculates the $\mathrm{Ledger}$ to confirm consistency and verifies the inequalities for all $i$.
+
+  <div class="ledger-box">
+<span class="ledger-title">Implementation Example: Mini-Ledger (Verify process for $N=2$)</span>
+// 1. Load Parameters (Rational Numbers)
+01: LOAD  CONST  beta_12   (0.5)
+02: LOAD  CONST  u_2_max   (4.0)
+03: LOAD  CONST  kappa_1   (1.0)
+04: LOAD  CONST  ell_1     (3.0)
+// 2. Compute Budget and Threshold
+05: MUL   R01    R02       (2.0)  -> Budget_1
+06: MUL   R03    R04       (3.0)  -> Threshold_1
+// 3. Verification Check
+07: LEQ   R05    R06       (TRUE) -> 2.0 <= 3.0 : SAFE
+  </div>
+  </li>
+
+  <li><strong>Escape Certificate ($\mathrm{Escape\_Cert}$)</strong>:<br>
+  Let $\mathrm{Escape\_Cert}:=(i,x^\ast,v^\ast,\widehat{\gamma},\mathrm{Log}_{\mathrm{esc}})$. $\mathrm{Verify\_Escape}$ is a finite inspection that confirms (a) $V_i(x_i^\ast)=R_i$ (boundary condition), (b) $v^\ast=f(x^\ast)$ (single-valued field from Lemma 4.1), and (c) $\inner{\nabla V_i(x_i^\ast)}{v_i^\ast}\ge\widehat{\gamma}>0$ via rational arithmetic, recalculating $\mathrm{Log}_{\mathrm{esc}}$ for consistency.</li>
+</ol>
+
+<div class="remark">
+<span class="theorem-title">Remark (Soundness of Emission = Σ1 Certificate)</span>
+<div class="theorem-content">
+Passing $\mathrm{Verify\_Beacon}(\mathrm{Beacon\_Cert}_i)$ establishes $\ell_i\ge \widehat{\ell}_i>0$, and passing $\mathrm{Verify\_Respect}(\mathrm{Respect\_Cert})$ establishes $\Budget_i(\mathbf{R})\le \kappa_i\ell_i$ (for all $i$). Thus, $\mathrm{Emission}_\mathrm{Respect}$ implies Theorem 3.4. Similarly, passing $\mathrm{Verify\_Escape}(\mathrm{Escape\_Cert})$ confirms the existence of $F^\ast\in\mathfrak{F}_{\mathrm{pw}}$ and $\widehat{\gamma}>0$, implying finite-time escape by the Soundness Lemma. Thus, $\mathrm{Emission}_\mathrm{Escape}$ implies Theorem 4.2.
+</div>
+</div>
+
+<div class="references-section">
+<h2>References</h2>
+<ul class="reference-list">
+<li class="reference-item"><span class="ref-author">M. Arcak</span>. Diagonal Stability of a Class of Cyclic Systems and Its Connection with the Secant Criterion. <span class="ref-journal">Automatica</span>, 42:1531–1537, 2006.</li>
+<li class="reference-item"><span class="ref-author">M. Arcak, C. Meissen, and A. Packard</span>. <span class="ref-journal">Networks of Dissipative Systems: Compositional Certification of Stability, Performance, and Safety</span>. Springer, 2016.</li>
+<li class="reference-item"><span class="ref-author">J.-P. Aubin</span>. A Survey of Viability Theory. <span class="ref-journal">SIAM J. Control Optim.</span>, 28:749–788, 1990.</li>
+<li class="reference-item"><span class="ref-author">J.-P. Aubin and A. Cellina</span>. <span class="ref-journal">Differential Inclusions: Set-Valued Maps and Viability Theory</span>. Springer, 1984.</li>
+<li class="reference-item"><span class="ref-author">J.-P. Aubin and H. Frankowska</span>. <span class="ref-journal">Set-Valued Analysis</span>. Birkhäuser, 2009.</li>
+<li class="reference-item"><span class="ref-author">Z. Badreddine, P. Cardaliaguet, and C. Prieur</span>. Viability and invariance of systems on metric spaces. <span class="ref-journal">Automatica</span>, 136, 2022.</li>
+<li class="reference-item"><span class="ref-author">Z. Badreddine and H. Frankowska</span>. Viability and Invariance of Systems on Metric Spaces. <span class="ref-journal">Nonlinear Analysis</span>, 220, 2022.</li>
+<li class="reference-item"><span class="ref-author">A. Berman and D. Hershkowitz</span>. Matrix Diagonal Stability and Its Implications. <span class="ref-journal">SIAM J. Discrete Math.</span>, 4(3):377–382, 1983.</li>
+<li class="reference-item"><span class="ref-author">A. Berman and R. J. Plemmons</span>. <span class="ref-journal">Nonnegative Matrices in the Mathematical Sciences</span>. Academic Press, 1994.</li>
+<li class="reference-item"><span class="ref-author">S. P. Bhat and D. S. Bernstein</span>. Finite-Time Stability of Continuous Autonomous Systems. <span class="ref-journal">SIAM J. Control Optim.</span>, 38(3), 2000.</li>
+<li class="reference-item"><span class="ref-author">B. Bonnet-Weill, A. Domínguez Corella, and H. Frankowska</span>. Viability Theory in the 1-Wasserstein Space. <span class="ref-journal">arXiv:2511.19779</span>, 2025.</li>
+<li class="reference-item"><span class="ref-author">Q. Cai and M. Fu</span>. Input-to-State Stability and Gain Computation for Control Systems. <span class="ref-journal">Control Theory and Technology</span>, 21:292–300, 2023.</li>
+<li class="reference-item"><span class="ref-author">O. Cârjă, M. Necula, and I. I. Vrabie</span>. <span class="ref-journal">Viability, Invariance and Applications</span>. North-Holland, 2007.</li>
+<li class="reference-item"><span class="ref-author">S. N. Dashkovskiy, B. Rüffer, and F. Wirth</span>. Small Gain Theorems for Large Scale Systems and Interconnections. <span class="ref-journal">SIAM J. Control Optim.</span>, 48, 2010.</li>
+<li class="reference-item"><span class="ref-author">S. Dashkovskiy, H. Ito, and F. Wirth</span>. On a Small Gain Theorem for Networks of ISS Systems in Dissipative Lyapunov Form. <span class="ref-journal">Eur. J. Control</span>, 17(4):357–365, 2011.</li>
+<li class="reference-item"><span class="ref-author">X. Duan, J. Lam, et al</span>. Graph-Theoretic Stability Conditions for Metzler Matrices. <span class="ref-journal">SIAM J. Matrix Anal. Appl.</span>, 42, 2021.</li>
+<li class="reference-item"><span class="ref-author">R. J. Duffin</span>. Yukawa potential theory. <span class="ref-journal">J. Math. Anal. Appl.</span>, 35, 1971.</li>
+<li class="reference-item"><span class="ref-author">K. Eftekharinasab</span>. On a Generalization of the Nagumo–Brezis Theorem. <span class="ref-journal">Acta Comment. Univ. Tartu. Math.</span>, 2023.</li>
+<li class="reference-item"><span class="ref-author">A. F. Filippov</span>. <span class="ref-journal">Differential Equations with Discontinuous Right-Hand Sides</span>. Kluwer, 1988.</li>
+<li class="reference-item"><span class="ref-author">K. Garg et al</span>. Advances in the Theory of Control Barrier Functions. <span class="ref-journal">Annual Reviews in Control</span>, 58, 2024.</li>
+<li class="reference-item"><span class="ref-author">P. Hájek and P. Pudlák</span>. <span class="ref-journal">Metamathematics of First-Order Arithmetic</span>. Springer, 1998.</li>
+<li class="reference-item"><span class="ref-author">H.-S. Hong et al</span>. A Small-Gain Approach for Consensus of Heterogeneous Multi-Agent Systems. <span class="ref-journal">ISA Transactions</span>, 2025.</li>
+<li class="reference-item"><span class="ref-author">H. Ito</span>. Input-to-state stability and Lyapunov functions with respect to sets. <span class="ref-journal">Discrete & Continuous Dynamical Systems-B</span>, 26(12), 2021.</li>
+<li class="reference-item"><span class="ref-author">I. Karafyllis and M. Krstic</span>. <span class="ref-journal">Input-to-State Stability for PDEs</span>. Springer, 2019.</li>
+<li class="reference-item"><span class="ref-author">R. Kaye</span>. <span class="ref-journal">Models of Peano Arithmetic</span>. Oxford University Press, 1991.</li>
+<li class="reference-item"><span class="ref-author">D. Krokavec et al</span>. Linear Matrix Inequalities in Fault Detection Filter Design for Metzler-Type Systems. <span class="ref-journal">Machines</span>, 13(1), 2025.</li>
+<li class="reference-item"><span class="ref-author">B. Q. Li et al</span>. A survey on the control Lyapunov function and control barrier function with applications in autonomous control systems. <span class="ref-journal">IEEE/CAA J. Automatica Sinica</span>, 10(3), 2023.</li>
+<li class="reference-item"><span class="ref-author">J. Lv et al</span>. Determining the Viability of an Unbounded Polyhedron for Differential Inclusions. <span class="ref-journal">Math. Problems in Engineering</span>, 2023.</li>
+<li class="reference-item"><span class="ref-author">D. E. Marelli et al</span>. Generalization of Small-Gain Theorem and Distributed Testing. <span class="ref-journal">Automatica</span>, 152, 2023.</li>
+<li class="reference-item"><span class="ref-author">A. Mele and G. Chesi</span>. Assessing the finite-time stability of nonlinear systems via conditions and LMIs. <span class="ref-journal">Nonlinear Analysis: Hybrid Systems</span>, 47, 2023.</li>
+<li class="reference-item"><span class="ref-author">A. Mironchenko</span>. Input-to-state stability of infinite-dimensional systems: today developments. In <span class="ref-journal">Handbook of Automation and Control</span>, 2024.</li>
+<li class="reference-item"><span class="ref-author">A. Mironchenko and C. Prieur</span>. Input-to-state stability of infinite-dimensional systems: recent results and open questions. <span class="ref-journal">SIAM Review</span>, 62(3), 2020.</li>
+<li class="reference-item"><span class="ref-author">R. Ofir</span>. A Networked Small-Gain Theorem Based on Discrete-Time Diagonal Stability. <span class="ref-journal">arXiv:2411.03380</span>, 2024.</li>
+<li class="reference-item"><span class="ref-author">P. Panja</span>. Survey Paper on Control Barrier Functions. <span class="ref-journal">arXiv:2408.13271</span>, 2024.</li>
+<li class="reference-item"><span class="ref-author">A. Rasila and T. Sottinen</span>. Yukawa Potential, Panharmonic Measure and Brownian Motion. <span class="ref-journal">Axioms</span>, 7(2), 2018.</li>
+<li class="reference-item"><span class="ref-author">O. Reynaud et al</span>. Nagumo-Type Characterization of Forward Invariance for Constrained Systems. <span class="ref-journal">arXiv:2508.20045</span>, 2025.</li>
+<li class="reference-item"><span class="ref-author">F. Sarcinella et al</span>. Nonlocal kinetic energy functionals in density functional theory: the basic construction of a Yukawa-potential kernel. <span class="ref-journal">Phys. Rev. B</span>, 103, 2021.</li>
+<li class="reference-item"><span class="ref-author">B. Satco and G. Smyrlis</span>. Viability and Filippov-type Lemma for Stieltjes Differential Inclusions. <span class="ref-journal">Set-Valued Var. Anal.</span>, 2023.</li>
+<li class="reference-item"><span class="ref-author">Y. Song</span>. Positive Invariance Condition for Continuous Dynamical Systems Based on Nagumo Theorem. <span class="ref-journal">arXiv:2207.05429</span>, 2022.</li>
+<li class="reference-item"><span class="ref-author">Z. Sun</span>. A Gallery of Diagonal Stability Conditions with Structured Matrices and Review Papers. <span class="ref-journal">Preprint</span>, 2023.</li>
+<li class="reference-item"><span class="ref-author">H. Xu</span>. Finite-Time Stability Analysis: A Tutorial Survey. <span class="ref-journal">Complexity</span>, 2020.</li>
+<li class="reference-item"><span class="ref-author">J. Zheng et al</span>. Generalized Lyapunov functionals for the input-to-state stability of infinite-dimensional systems. <span class="ref-journal">Automatica</span>, 165, 2025.</li>
+</ul>
+</div>
+
+<div class="nav-footer">
+    <a href="#" class="btn-home">
+        <span>←</span> Back to GhostDrift Home
+    </a>
+</div>
+
+</body>
+</html>
